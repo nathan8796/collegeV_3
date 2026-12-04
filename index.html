@@ -73,6 +73,6 @@ document.getElementById('activitiesList').innerHTML='<h3>Activities ('+activitie
 document.getElementById('awardsList').innerHTML=awards.map((x,i)=>'<div class="task"><div><b>'+safeText(x.n)+'</b><small>'+safeText(x.info)+'</small></div><button class="btn secondary" onclick="awards.splice('+i+',1);saveSchool();renderSchool()">×</button></div>').join('');
 }
 
-function init(){document.getElementById('essayTitle').value=essay.title;document.getElementById('essayText').value=essay.text;['profileName','gradYear','profileLocation','studyArea'].forEach(id=>document.getElementById(id).value=localStorage.getItem('cp_'+id)||'');refresh();renderColleges();}
+function init(){document.getElementById('essayTitle').value=essay.title;document.getElementById('essayText').value=essay.text;['profileName','gradYear','profileLocation','studyArea'].forEach(id=>document.getElementById(id).value=localStorage.getItem('cp_'+id)||'');refresh();renderColleges();renderSchool();}
 init();
 </script></body></html>
