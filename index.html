@@ -105,20 +105,20 @@ function saveStudyOutput(kind,html,title){
 }
 function makeStudyGuide(){
  const d=studySource();if(!d.raw){alert('Paste your notes first.');return;}
- const lines=d.raw.split(/\\n+/).map(x=>x.trim()).filter(Boolean);
+ const lines=d.raw.split(String.fromCharCode(10)).map(x=>x.trim()).filter(Boolean);
  const html='<h3>'+safeText(d.subject)+(d.topic?' — '+safeText(d.topic):'')+'</h3><h4>Key information</h4><ul>'+lines.map(x=>'<li>'+safeText(x.replace(/^[-•*]\s*/,''))+'</li>').join('')+'</ul><h4>How to study</h4><ul><li>Read each point and explain it without looking.</li><li>Cover the notes and write down what you remember.</li><li>Review the points you find hardest, then try again.</li></ul>';
  saveStudyOutput('guide',html,'Study guide: '+d.subject);
 }
 function makeStudyTest(){
  const d=studySource();if(!d.raw){alert('Paste your notes first.');return;}
- const lines=d.raw.split(/[\\n.!?]+/).map(x=>x.trim()).filter(x=>x.length>18).slice(0,12);
+ const lines=d.raw.split(/[.!?]+|\\r?\\n/).map(x=>x.trim()).filter(x=>x.length>18).slice(0,12);
  const prompts=lines.length?lines.map((x,i)=>'<li><b>'+ (i+1)+'.</b> Explain this idea in your own words: '+safeText(x)+'</li>').join(''):'<li>Write down five important facts from your notes, then explain each one without looking.</li>';
  const html='<h3>Practice test — '+safeText(d.subject)+'</h3><p>Answer without looking at your notes. Then check your answers against the original material.</p><ol>'+prompts+'</ol><h4>Self-check</h4><p>Mark each answer: correct, partly correct, or review again. Fix anything you missed.</p>';
  saveStudyOutput('test',html,'Practice test: '+d.subject);
 }
 function makeFlashcards(){
  const d=studySource();if(!d.raw){alert('Paste your notes first.');return;}
- const lines=d.raw.split(/\\n+/).map(x=>x.trim()).filter(Boolean).slice(0,20);
+ const lines=d.raw.split(String.fromCharCode(10)).map(x=>x.trim()).filter(Boolean).slice(0,20);
  const cards=lines.map((x,i)=>'<div class="result"><b>Card '+(i+1)+' — Explain:</b><p>'+safeText(x.replace(/^[-•*]\s*/,''))+'</p><details><summary>Show my task</summary><p>Say the meaning, definition, or example out loud without looking at your notes.</p></details></div>').join('');
  saveStudyOutput('flashcards','<div class="results">'+cards+'</div>','Flashcards: '+d.subject);
 }
