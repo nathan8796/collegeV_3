@@ -67,6 +67,60 @@ h2{letter-spacing:-.35px}
 
 /* LifeHub productivity upgrades */
 .top-tools{display:flex;align-items:center;gap:9px;min-width:0}.global-search{width:min(330px,34vw);position:relative}.global-search input{width:100%;border:1px solid var(--line);border-radius:11px;padding:10px 13px 10px 36px;background:#f8faff}.global-search:before{content:"⌕";position:absolute;left:12px;top:5px;font-size:22px;color:#718096}.search-results{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;background:white;border:1px solid var(--line);border-radius:13px;box-shadow:0 14px 35px #17233d22;z-index:20;max-height:340px;overflow:auto;padding:7px}.search-results.show{display:block}.search-hit{display:block;width:100%;border:0;background:white;text-align:left;padding:10px;border-radius:8px;color:var(--ink)}.search-hit:hover{background:#f1f5ff}.quick-btn{white-space:nowrap}.achievement-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.achievement{padding:13px;border:1px solid var(--line);border-radius:12px;background:#fbfcff}.achievement.locked{opacity:.48;filter:grayscale(1)}.achievement .medal{font-size:23px}.achievement b{display:block;margin:5px 0}.dark-mode{--ink:#e8eefb;--muted:#a5b2ca;--line:#34425d;--bg:#101827;background:#101827;color:var(--ink)}.dark-mode .top,.dark-mode .card,.dark-mode .panel,.dark-mode .result,.dark-mode .search-results,.dark-mode .search-hit,.dark-mode .field input,.dark-mode .field textarea,.dark-mode .field select{background:#19253a;color:var(--ink);border-color:#34425d}.dark-mode .search-hit:hover,.dark-mode .task:hover{background:#24334d}.dark-mode .school-stat,.dark-mode .achievement,.dark-mode .hint,.dark-mode .feedback{background:#202e46;border-color:#34425d;color:#dbe6fa}.dark-mode .btn.secondary{background:#202e46;color:#e8eefb;border-color:#40516e}.dark-mode .global-search input{background:#202e46;color:#e8eefb;border-color:#40516e}.assistant-bubble{padding:13px 15px;border-radius:13px;background:#f1f5ff;margin:10px 0;line-height:1.55}.dark-mode .assistant-bubble{background:#202e46}.sync-status{display:flex;gap:10px;align-items:center;padding:12px;border-radius:10px;background:#fff8e8;color:#765b20;font-size:13px}.dark-mode .sync-status{background:#40351f;color:#f4d99c}.quick-actions{display:flex;gap:8px;flex-wrap:wrap}@media(max-width:700px){.global-search{width:42vw}.quick-btn{font-size:12px;padding:9px}.achievement-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:480px){.top-tools{gap:5px}.global-search{width:38vw}.quick-btn{padding:8px}.avatar{display:none}}
+
+/* LifeHub polish pass: richer surfaces, clearer hierarchy, mobile navigation */
+:root{--blue:#536fe8;--violet:#7662d9;--mint:#25b99a;--bg:#f2f4fb;--line:#e3e8f3}
+body{background:radial-gradient(ellipse at 8% 12%,#e8eaff 0,transparent 30%),radial-gradient(ellipse at 92% 70%,#e4f5f2 0,transparent 28%),#f4f6fc}
+.side{background:linear-gradient(180deg,#111b35 0%,#1a2b50 55%,#263e68 100%)}
+.brand{font-size:23px}
+.brand:before{content:"✦";display:inline-grid;place-items:center;width:30px;height:30px;margin-right:9px;border-radius:10px;background:linear-gradient(135deg,#6888ff,#8c78ed);font-size:16px;color:white;vertical-align:middle;box-shadow:0 5px 15px #647eff55}
+.top{border-bottom:1px solid #e7eaf4}
+.crumb{font-weight:500}
+.content{padding-top:32px}
+.page h1{line-height:1.12}
+.page> .panel,.page> .card{margin-bottom:18px}
+.panel{position:relative;overflow:hidden}
+.panel h2{font-size:19px}
+.panel>h2:first-child{display:flex;align-items:center;gap:9px}
+.stats .card{background:linear-gradient(145deg,#fff 0%,#f8faff 100%)}
+.stats .card:nth-child(2){background:linear-gradient(145deg,#fff 0%,#f2fbf8 100%)}
+.stats .card:nth-child(3){background:linear-gradient(145deg,#fff 0%,#f8f5ff 100%)}
+.stats .card:nth-child(4){background:linear-gradient(145deg,#fff 0%,#fff9f0 100%)}
+.statlabel{font-weight:750;letter-spacing:.8px}
+.statnote{font-weight:600}
+.btn{border-radius:11px}
+.btn.secondary{border-color:#dfe5f1;background:linear-gradient(180deg,#fff,#f8faff)}
+.field input,.field textarea,.field select{border-radius:11px;background:#fcfdff}
+.result{background:linear-gradient(145deg,#fff,#fbfcff)}
+.result h3{letter-spacing:-.25px}
+.achievement{background:linear-gradient(145deg,#fff,#f7f9ff)}
+.achievement:not(.locked){border-color:#cbd8ff;background:linear-gradient(145deg,#f8faff,#edf2ff)}
+.hero-banner{background:radial-gradient(circle at 80% 10%,#ffffff24,transparent 30%),linear-gradient(115deg,#182746 0%,#2e4f89 56%,#5a72d6 100%)}
+.hero-copy h2{font-size:clamp(25px,3vw,34px)}
+.hero-copy p{font-size:14px}
+.pill{background:#edf1ff;color:#405dc4}
+.nav button{border-radius:12px}
+.nav button.active{background:linear-gradient(100deg,#526fe85a,#8d7df12b);box-shadow:inset 3px 0 #a9bdff,0 5px 14px #07152d22}
+@media(max-width:560px){
+ .shell{display:block;min-height:100vh}
+ .side{position:fixed;left:0;right:0;bottom:0;width:100%;height:68px;padding:7px 8px;display:flex;align-items:center;z-index:30;box-shadow:0 -8px 25px #101d3825}
+ .brand,.side>.navlabel,.sidefoot{display:none}
+ .side .nav{display:flex;align-items:center;gap:5px;width:100%;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+ .side .nav::-webkit-scrollbar{display:none}
+ .side .nav button{flex:0 0 52px;width:52px;height:50px;margin:0;padding:6px;justify-content:center;border-radius:12px}
+ .side .nav button span:not(.ico){display:none}
+ .side .nav button .ico{font-size:21px;width:auto}
+ .side .nav button.active:after{right:5px;top:5px}
+ .main{padding-bottom:72px}
+ .top{height:62px;padding:0 13px}
+ .crumb{font-size:12px}
+ .global-search{width:min(42vw,190px)}
+ .quick-btn{font-size:11px;padding:8px 9px}
+ .content{padding:18px 13px 28px}
+ .hero-banner{border-radius:18px}
+ .stats .card{padding:15px}
+ .panel{border-radius:15px}
+}
 </style></head>
 <body><div class="shell">
 <aside class="side"><div class="brand">Life<span>Hub</span></div><div class="navlabel">YOUR LIFE</div><nav class="nav">
